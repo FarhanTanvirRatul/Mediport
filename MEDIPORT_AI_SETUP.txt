@@ -1,0 +1,33 @@
+MEDIPORT AI - LOCAL SERVER SETUP
+================================
+
+This project keeps the existing local llama.cpp connection and model request
+format. The C application connects to the local OpenAI-compatible endpoint:
+http://127.0.0.1:8080/v1/chat/completions
+
+Start the user's existing local server in Ubuntu/WSL and keep that terminal open:
+  cd ~/llama.cpp-full
+  ./build/bin/llama-server -m models/qwen2.5-0.5b-instruct-q4_k_m.gguf --host 127.0.0.1 --port 8080 -c 4096
+
+In Windows, check:
+  http://127.0.0.1:8080/health
+Expected response: {"status":"ok"}
+
+Mediport AI is available from the Home Page and Admin Dashboard. After each
+answer it accepts another question; enter 0 to return to the previous menu.
+Admin context includes current operational records while excluding passwords,
+hashes, password hints and delivery OTP values. Other roles receive only their
+role-appropriate context.
+
+No cloud API key or llama_config.txt is needed. The model and llama-server
+executable are not included in this source ZIP. Core Mediport functions remain
+available if the local AI server is stopped.
+
+
+Windows connection troubleshooting
+-----------------------------------
+On Windows, Mediport calls curl.exe explicitly. The temporary files
+llama_request.json and llama_response.json are written beside Mediport.exe
+(the bin/Debug folder when launched from the Code::Blocks Debug target).
+This avoids depending on Code::Blocks' current working directory.
+Keep the Ubuntu llama-server terminal open while using Mediport AI.

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<CodeBlocks_project_file>
+    <FileVersion major="1" minor="6" />
+    <Project>
+        <Option title="Mediport" />
+        <Option compiler="gcc" />
+        <Build>
+            <Target title="Debug">
+                <Option output="bin/Debug/Mediport" prefix_auto="1" extension_auto="1" />
+                <Option working_dir="." />
+                <Option object_output="obj/Debug/" />
+                <Option type="1" />
+                <Option compiler="gcc" />
+                <Compiler>
+                    <Add option="-g" />
+                    <Add option="-std=c99" />
+                    <Add option="-Wall" />
+                </Compiler>
+                <Linker>
+                    <Add option="-g" />
+                    <Add option="-static-libgcc" />
+                    <Add option="-mconsole" />
+                </Linker>
+            </Target>
+            <Target title="Release">
+                <Option output="bin/Release/Mediport" prefix_auto="1" extension_auto="1" />
+                <Option working_dir="." />
+                <Option object_output="obj/Release/" />
+                <Option type="1" />
+                <Option compiler="gcc" />
+                <Compiler>
+                    <Add option="-O2" />
+                    <Add option="-std=c99" />
+                    <Add option="-Wall" />
+                </Compiler>
+                <Linker>
+                    <Add option="-s" />
+                    <Add option="-static-libgcc" />
+                    <Add option="-mconsole" />
+                </Linker>
+            </Target>
+        </Build>
+        <Unit filename="system_module.c">
+            <Option compilerVar="CC" />
+        </Unit>
+        <Unit filename="customer_module.c">
+            <Option compilerVar="CC" />
+        </Unit>
+        <Unit filename="pharmacy_module.c">
+            <Option compilerVar="CC" />
+        </Unit>
+        <Unit filename="md5.c"><Option compilerVar="CC" /></Unit>
+        <Unit filename="system.h" />
+        <Unit filename="customer.h" />
+        <Unit filename="pharmacy.h" />
+        <Unit filename="features.h" />
+        <Unit filename="md5.h" />
+        <Extensions />
+    </Project>
+</CodeBlocks_project_file>

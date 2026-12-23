@@ -1,0 +1,36 @@
+MEDIPORT - QUICK START
+======================
+
+1. Extract the ZIP completely to a normal writable folder.
+2. Keep all .c, .h, .txt, .bat and .cbp files together in Mediport_Modular.
+3. Open Mediport.cbp in Code::Blocks.
+4. Select Build -> Rebuild, then Run (F9).
+5. If Code::Blocks reports Process returned 32763/32765 without showing the menu,
+   close it and double-click RUN_MEDIPORT.bat. This uses GCC directly.
+6. If GCC reports an error, keep the window open and share the full error text.
+
+DEFAULT ADMIN LOGIN
+Username: admin
+Password: admin123
+
+FIRST-TIME DATA STATE
+- Customer, Pharmacy Owner and Rider account files start empty.
+- Pharmacy and Rider approval lists start empty.
+- Owners register a pharmacy name and location; Admin must approve it.
+- Riders register and select a listed location; Admin must approve them.
+- The original 15 locations remain available. New owner-entered locations are
+  added to the location list automatically.
+- Preserved legacy medicine/stock rows are detached from the removed directory
+  and marked Unassigned Stock. They are not searchable until new approved
+  pharmacies add their own stock. Medicine names, prices, costs and quantities
+  remain in the inventory file.
+
+MEDIPORT AI (LOCAL LLAMA)
+Start the already configured llama.cpp server in WSL/Ubuntu and keep it open:
+  cd ~/llama.cpp-full
+  ./build/bin/llama-server -m models/qwen2.5-0.5b-instruct-q4_k_m.gguf --host 127.0.0.1 --port 8080 -c 4096
+
+Check from Windows: http://127.0.0.1:8080/health
+Expected: {"status":"ok"}
+Then choose Mediport AI from the Home Page or Admin Dashboard.
+The model and llama-server executable are not bundled in this ZIP.

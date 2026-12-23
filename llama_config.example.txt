@@ -1,0 +1,4 @@
+Mediport AI now uses the local llama.cpp server.
+No API key or llama_config.txt is required.
+Default endpoint: http://127.0.0.1:8080/v1/chat/completions
+Start llama-server before using the Mediport AI menu.

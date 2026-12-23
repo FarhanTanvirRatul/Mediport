@@ -1,0 +1,35 @@
+MEDIPORT - THREE MEMBER MODULE DIVISION
+=======================================
+
+Member 1 - Customer Module
+Files: customer_module.c, customer.h
+Responsibilities:
+- Customer registration, login and password recovery
+- Pharmacy and medicine search
+- Cart, checkout and order history
+- Medicine requests and customer notifications
+- Delivery tracking and rider rating
+
+Member 2 - Pharmacy Owner Module
+Files: pharmacy_module.c, pharmacy.h
+Responsibilities:
+- Pharmacy owner registration, login and password recovery
+- Pharmacy inventory management
+- Customer orders and medicine requests
+- Owner notifications and business reports
+- Owner-panel actions to dispatch delivery requests and view rider acceptance/rejection and delivery status
+
+Member 3 - System Module
+Files: system_module.c, system.h, features.h
+Responsibilities:
+- The single main() entry point and main menu
+- Shared application data and common system functions
+- Admin approval and management
+- Rider registration, approval, dashboard and delivery workflow
+- Core delivery matching/assignment, pickup state, OTP verification and notifications
+- Transaction ledger and Llama AI integration
+
+Shared utility:
+md5.c / md5.h - MD5 hashing functions used by the account modules.
+
+The project has exactly one main() function. All three members' modules are compiled and integrated into the same Mediport application; each member demonstrates their own panel and module functions during the viva.

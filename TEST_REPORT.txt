@@ -1,0 +1,79 @@
+MEDIPORT BUILD / FEATURE TEST REPORT
+===================================
+
+Environment
+-----------
+- GCC compiler available in the working environment.
+- Code::Blocks for Windows is not installed in this environment; a Windows IDE
+  build/run could not be performed here.
+- The local WSL llama.cpp model server is not running in this environment, so a
+  live model response could not be re-tested here.
+
+Checks performed
+----------------
+1. Full modular source compile: PASS
+   gcc -std=c99 -Wall -Wextra -Werror -o Mediport system_module.c
+       customer_module.c pharmacy_module.c md5.c
+
+2. Fresh startup and Home Page: PASS
+   The program displayed the Home Page and exited normally.
+
+3. Initial location display: PASS
+   All 15 original locations appeared, each with zero approved pharmacies in
+   the reset data state, followed by the empty-state message.
+
+4. Admin navigation and empty lists: PASS
+   Admin Dashboard opened with Pharmacy Management, Rider Management and
+   Mediport AI. Pharmacy Requests and Approved Pharmacies showed empty states.
+
+5. Registration and Admin approval: PASS
+   A Pharmacy Owner registration created a PENDING request with registration
+   date/time. Admin approval moved it to Approved. A Rider registration created
+   a PENDING request with date/time, and Admin approval updated the Rider status.
+
+6. Pharmacy-to-Rider request flow: PASS (isolated test data)
+   An approved Pharmacy Owner dispatched a delivery request. The approved Rider
+   saw the Pharmacy request in notifications, accepted it, and became assigned
+   to the order. The Owner received a notification identifying the Rider.
+
+7. Customer OTP confirmation and notification: PASS (isolated test data)
+   Checkout generated a six-digit OTP, displayed it on the order confirmation
+   page, and saved the same OTP in that Customer's notification record.
+
+8. Existing rider OTP completion: PASS (isolated test data)
+   The assigned Rider marked pickup and entered the matching Order ID and OTP.
+   The delivery status changed to DELIVERED.
+
+9. Llama connection preservation: SOURCE CHECK
+   The existing local endpoint, model name, curl request path, JSON request
+   generation and response parsing in askLlama() were retained. The AI menu
+   wrapper now accepts follow-up questions until 0 is entered. Live model
+   response testing must be performed on the user's WSL setup.
+
+10. Data reset / preservation: PASS
+    Customer, Owner and Rider account files and approval/notification/request
+    queues start empty. The old 45-pharmacy directory and owner/location links
+    are removed. Medicine names, prices, cost prices, quantities and stock
+    activity flags are retained; legacy stock rows are detached and labelled
+    Unassigned Stock. Historical transaction amounts and medicine data remain,
+    with former owner identifiers detached.
+
+Important limitations
+---------------------
+- The application is a C console classroom simulation. Payment and physical
+  delivery are not real payment/delivery services.
+- MD5 is retained for compatibility with the existing project; it is not
+  suitable for production password storage.
+- A real Windows Code::Blocks build and a live Llama server test remain to be
+  confirmed on the user's laptop.
+
+
+Llama Windows connection fix (follow-up)
+----------------------------------------
+- Updated askLlama() to invoke curl.exe explicitly on Windows.
+- Request and response JSON paths are resolved beside Mediport.exe, so a
+  different Code::Blocks working directory does not break the request.
+- Existing endpoint, model name, role-aware context, and JSON prompt remain
+  unchanged.
+- Strict GCC build with -Wall -Wextra -Werror passed after this change.
+- Windows Code::Blocks and live WSL integration still require user-side test.
